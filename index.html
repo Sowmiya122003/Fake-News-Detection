@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html >
+<head>
+  <meta charset="UTF-8">
+  <title>Fake News📰 Detection System</title>
+  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+ <div class="login mt-5">
+  <h1 class="text-center">Check if news is real or fake</h1>
+
+    <form action="{{ url_for('predict')}}" method="POST">
+    	<textarea  name="message" rows="6" cols="50" required="required" style="font-size: 18pt"></textarea>
+		<br> </br>
+        <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
+
+    </form>
+
+</div>
+<div style="margin-top: 400px;">
+  {% if prediction  %}
+  <h1 class="text-center">Prediction</h1>
+
+  {% if prediction == ['FAKE']%}
+  <center><progress class=" p-3" id="file"  value="32" max="100"> 10% </progress></center>
+  <h2   class="text-center">It is Fake ⚠️ News📰 </h2>
+  {% elif prediction == ['REAL']%}
+  <center><progress id="file" value="99" max="100"> 99% </progress></center> 
+    <h2 class="text-center" class="text-center" ><b>It is 99% Real News 📰</b></h2>
+  {% endif %}
+  {% endif %}
+</div>
+
+</body> 
+</html>
